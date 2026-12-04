@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>랭킹</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="logo" href="index.html">🚀 탄막 피하기</a>
+    <nav><a href="index.html">홈</a><a href="guide.html">게임 방법</a><a href="game.html">게임</a><a href="result.html">결과</a><a href="missions.html">미션</a><a href="rank.html">랭킹</a></nav></header>
+  <main>
+    <h1>🏆 랭킹 TOP 10</h1>
+    <p>이 브라우저에서 플레이한 기록만 보입니다.</p>
+    <input id="name" maxlength="10" placeholder="닉네임">
+    <button class="btn" id="save">저장</button>
+    <p id="msg"></p>
+    <table>
+      <thead><tr><th>순위</th><th>닉네임</th><th>점수</th><th>WAVE</th><th>시간</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <a class="btn" href="game.html">도전하기</a>
+    <script>
+      let records = [];
+      const input = document.getElementById('name');
+      try {
+        records = JSON.parse(localStorage.getItem('records') || '[]');
+        input.value = localStorage.getItem('name') || '';
+      } catch (e) {}
+      document.getElementById('save').onclick = () => {
+        try {
+          localStorage.setItem('name', input.value.trim());
+          document.getElementById('msg').textContent = '다음 게임부터 이 닉네임으로 기록됩니다.';
+        } catch (e) {}
+      };
+      const rows = document.getElementById('rows');
+      records.sort((a, b) => b.score - a.score).slice(0, 10).forEach((r, i) => {
+        const tr = rows.insertRow();
+        [i + 1, r.name, r.score, r.wave, r.time + '초'].forEach(v => tr.insertCell().textContent = v);
+      });
+      if (!records.length) {
+        const cell = rows.insertRow().insertCell();
+        cell.colSpan = 5;
+        cell.textContent = '아직 기록이 없습니다.';
+      }
+    </script>
+  </main>
+  <footer>미니 프로젝트 · 탄막 피하기</footer>
+</body>
+</html>
