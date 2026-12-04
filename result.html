@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>결과</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="logo" href="index.html">🚀 탄막 피하기</a>
+    <nav><a href="index.html">홈</a><a href="guide.html">게임 방법</a><a href="game.html">게임</a><a href="result.html">결과</a></nav></header>
+  <main>
+    <h1>결과</h1>
+    <h2 id="score"></h2>
+    <a class="btn" href="game.html">다시 하기</a>
+    <a class="btn sub" href="index.html">처음으로</a>
+    <script>
+      const q = new URLSearchParams(location.search);
+      document.getElementById('score').textContent =
+        `점수 ${q.get('score') || 0} · WAVE ${q.get('wave') || 1} · ${q.get('time') || 0}초`;
+    </script>
+  </main>
+  <footer>미니 프로젝트 · 탄막 피하기</footer>
+</body>
+</html>
